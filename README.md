@@ -1,141 +1,83 @@
-🛒 Super Store Sales Data Analysis
+# 📊 SuperStore Sales Analytics Dashboard (Power BI)
 
-📌 Project Overview
+An interactive, dark-themed **Executive Overview Dashboard** built in **Microsoft Power BI** using the **SuperStore Sales Excel Dataset** (`SuperStore Sales DataSet.xlsx`). This single-page executive report transforms **5,901 retail transactions (2019–2020)** into visual insights across revenue, profitability, shipping modes, payment preferences, monthly seasonality, and US state-level performance.
 
-This project focuses on analyzing Super Store sales data using **Microsoft Excel, MySQL, and Power BI**.
+---
 
-The objective is to transform raw sales data into meaningful business insights and develop an interactive Power BI dashboard to monitor sales, profit, orders, customers, and overall business performance.
+## 🖼️ Dashboard Preview
 
-🛠️ Tools & Technologies
+![SuperStore Sales Analytics Dashboard]
+<img width="1253" height="591" alt="dashboard of super store" src="https://github.com/user-attachments/assets/c40927e7-36d0-4a71-ab51-07f1c433cd02" />
 
-- **Microsoft Excel:** Dataset handling and data preparation
-- **MySQL:** Database management and SQL analysis
-- **Power BI:** Interactive dashboards and data visualization
 
-📂 Dataset Information
+---
 
-**Dataset:** SuperStore Sales DataSet.xlsx
+## 🎯 Key Highlights & KPIs
 
-- Total Records: 5,901
-- Total Columns: 23
-- Country: United States
+| Metric | Value | Details |
+| :--- | :--- | :--- |
+| **Total Sales** | **$1.57M** (`$1,565,804.32`) | Cumulative revenue across 2019–2020 |
+| **Total Profit** | **$175.26K** (`$175,262.11`) | Net profit generated |
+| **Profit Margin %** | **11.19%** | Overall profit-to-sales ratio |
+| **Total Orders** | **3K** (`3,003`) | Distinct customer orders |
+| **Total Customers** | **773** | Unique active buyers |
+| **Total Quantity** | **22K** (`22,317`) | Total units sold |
 
-Dataset Columns
+---
 
-| Column        | Description            |
-| ------------- | ---------------------- |
-| Order ID      | Unique order reference |
-| Order Date    | Date of order          |
-| Ship Date     | Shipping date          |
-| Ship Mode     | Shipping method        |
-| Customer ID   | Customer identifier    |
-| Customer Name | Customer name          |
-| Segment       | Customer segment       |
-| Country       | Country                |
-| City          | City                   |
-| State         | State                  |
-| Region        | Sales region           |
-| Product ID    | Product identifier     |
-| Category      | Product category       |
-| Sub-Category  | Product sub-category   |
-| Product Name  | Product name           |
-| Sales         | Sales amount           |
-| Quantity      | Quantity sold          |
-| Profit        | Profit amount          |
-| Returns       | Return information     |
-| Payment Mode  | Payment method         |
+## 📊 Dashboard Visuals & Breakdown
 
-🎯 Project Objectives
+- **Interactive Region Slicer:** Filter the entire dashboard dynamically across **Central**, **East**, **South**, and **West**.
+- **Sales by Payment Mode (Donut Chart):**
+  - **COD:** `$667.42K` (`42.62%`)
+  - **Online:** `$553.99K` (`35.38%`)
+  - **Cards:** `$344.39K` (`21.99%`)
+- **Sales by Product Category (Donut & Bar Charts):**
+  - **Office Supplies:** `$643.71K` (`41.11%`)
+  - **Technology:** `$470.59K` (`30.05%`)
+  - **Furniture:** `$451.51K` (`28.84%`)
+- **Sales by Region (Donut Chart):**
+  - **West:** `$522.44K` (`33.37%`) | **East:** `$450.23K` (`28.75%`) | **Central:** `$341.01K` (`21.78%`) | **South:** `$252.12K` (`16.10%`)
+- **Sales & Profit by Month (Dual-Axis Trend Charts):** Tracks monthly revenue and profit seasonality from **January to December**, highlighting peak Q4 performance (**September–December**).
+- **Sales by Ship Mode (Bar Chart):** **Standard Class** leads with `$0.91M`, followed by **Second Class** (`$0.31M`), **First Class** (`$0.24M`), and **Same Day** (`$0.10M`).
+- **Profit and Sales by State (US Filled Map):** Geographic distribution across **49 US States**.
+- **Sales by Sub-Category (Ranked Bar Chart):** Top revenue drivers led by **Phones (`$197K`)**, **Chairs (`$182K`)**, **Binders (`$175K`)**, and **Storage (`$150K`)**.
 
-- Analyze total sales and profit.
-- Track total orders and customers.
-- Identify top-performing product categories.
-- Analyze regional and state-wise sales.
-- Understand monthly sales and profit trends.
-- Analyze different payment methods.
-- Evaluate shipping mode performance.
+---
 
-📊 Power BI Dashboard Features
+## 🧹 Data Preparation & DAX Measures
 
-Key Performance Indicators (KPIs)
+### Power Query Cleaning
+- Removed blank/junk columns (`ind1`, `ind2`) and standardized column headers (`Row ID`, `Order Date`, `Ship Date`, etc.).
+- Replaced `null` entries in `Returns` with `0` (`287` returned items flagged as `1`).
 
-- Total Sales
-- Total Profit
-- Total Orders
-- Total Quantity
-- Total Customers
-- Profit Margin %
+### Core DAX Measures
+```dax
+Total Sales = SUM('SuperStore'[Sales])
+Total Profit = SUM('SuperStore'[Profit])
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Total Orders = DISTINCTCOUNT('SuperStore'[Order ID])
+Total Customers = DISTINCTCOUNT('SuperStore'[Customer ID])
+Total Quantity = SUM('SuperStore'[Quantity])
 
-Sales Analysis
+🛠️ Tools & Tech Stack
+Visualization: Microsoft Power BI Desktop (Custom Dark Slate Theme)
 
-- Category-wise Sales
-- Sub-Category-wise Sales
-- Region-wise Sales
-- Payment Mode Analysis
-- Monthly Sales Trends
+Data Modeling & Calculations: DAX
 
-Profit Analysis
+ETL & Data Cleaning: Power Query
 
-- Monthly Profit Trends
-- Total Profit Analysis
-- Profit Margin Performance
-- State-wise Profit Analysis
+Data Source: Direct Excel Connection (SuperStore Sales DataSet.xlsx)
 
-Other Analysis
+📂 Repository Structure
+├── SuperStore Sales DataSet.xlsx          # Raw Excel dataset (5,901 rows)
+├── Super_Store_Sales_Data_Project.pbix    # Power BI Desktop report file
+├── screenshots/
+│   └── dashboard_of_super_store.png       # Executive Overview screenshot
+└── README.md                              # Project documentation
 
-- Shipping Mode Analysis
-- Customer Analysis
-- Interactive Region Filter
+👤 Author
+Vishalkumar Patel
 
-📁 Project Structure
+Data Analyst | Power BI • SQL • Python • Excel
 
-```text
-SuperStore-Sales-Analysis/
-│
-├── Dataset/
-│   └── SuperStore Sales DataSet.xlsx
-│
-├── PowerBI/
-│   └── Super_Store_Sales_Data_Project.pbix
-│
-├── SQL/
-│   └── sales_queries.sql
-│
-├── Dashboard-Screenshots/
-│   └── dashboard.png
-│
-└── README.md
-```
-
-🚀 How to Run the Project
-
-1. Clone or download this repository.
-2. Open the Excel dataset.
-3. Import the dataset into MySQL.
-4. Perform SQL analysis using queries.
-5. Open the Power BI `.pbix` file in Power BI Desktop.
-6. Configure the data source if required.
-7. Explore the interactive dashboard.
-
-💡 Skills Demonstrated
-
-- Data Cleaning
-- Data Analysis
-- SQL Queries
-- MySQL Database Management
-- Power BI Dashboard Development
-- Data Visualization
-- Business Intelligence
-- KPI Analysis
-
-👨‍💻 Author
-
-**Visha Patel**
-
-GitHub: [https://github.com/](https://github.com/)[vishalpatel073](https://github.vishalpatel073)
-
-⭐ Conclusion
-
-This Super Store Sales Data Analysis project demonstrates practical data analytics skills using Excel, MySQL, and Power BI. It provides business insights through interactive visualizations and helps understand sales performance, profitability, customer behavior, and product trends.
-
-If you find this project useful, please give it a ⭐ on GitHub!
