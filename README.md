@@ -77,7 +77,7 @@ Data Source: Direct Excel Connection (SuperStore Sales DataSet.xlsx)
 └── README.md                              # Project documentation
 
 👤 Author
-Vishalkumar Patel
+Vishal Patel
 
 Data Analyst | Power BI • SQL • Python • Excel
 
